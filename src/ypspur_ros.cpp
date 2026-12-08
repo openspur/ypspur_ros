@@ -1171,6 +1171,7 @@ public:
     {
       if (coordinator_exited_.load())
       {
+        thread_coordinator_->join();
         throw(std::runtime_error(
             "ypspur-coordinator dead immediately with exit code " +
             std::to_string(coordinator_exit_code_.load())));
@@ -1213,12 +1214,20 @@ public:
 
   ~YpspurRosNode()
   {
+    if (!thread_coordinator_ || !thread_coordinator_->joinable())
+    {
+      return;
+    }
     // Kill ypspur-coordinator if the communication is still active.
-    if (thread_coordinator_ && !coordinator_exited_.load())
+    const bool active = !coordinator_exited_.load();
+    if (active)
     {
       ROS_INFO("stopping ypspur-coordinator");
       YP::ypsc_kill();
-      thread_coordinator_->join();
+    }
+    thread_coordinator_->join();
+    if (active)
+    {
       ROS_INFO("ypspur-coordinator is stopped (exit code: %d)", coordinator_exit_code_.load());
     }
   }
