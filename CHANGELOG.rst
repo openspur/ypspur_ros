@@ -2,8 +2,8 @@
 Changelog for package ypspur_ros
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.8.1 (2026-12-11)
+------------------
 * Join coordinator thread after it exits (`#150 <https://github.com/openspur/ypspur_ros/issues/150>`_)
 * Contributors: nabeya11
 
