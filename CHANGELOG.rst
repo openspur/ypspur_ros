@@ -2,6 +2,11 @@
 Changelog for package ypspur_ros
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+0.8.1 (2026-12-11)
+------------------
+* Join coordinator thread after it exits (`#150 <https://github.com/openspur/ypspur_ros/issues/150>`_)
+* Contributors: nabeya11
+
 0.8.0 (2026-08-03)
 ------------------
 * Add diagnostics error on joint index signal loss (`#147 <https://github.com/openspur/ypspur_ros/issues/147>`_)
